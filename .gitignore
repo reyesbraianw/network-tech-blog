@@ -9,12 +9,16 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Configuración de Visual Studio Code
+# Configuracion de Visual Studio Code
 .vscode/
 
 # Variables de entorno y credenciales
 .env
 .env.*
+
+# Base de datos local de Django
+db.sqlite3
+db.sqlite3-journal
 
 # Archivos temporales de Windows
 Thumbs.db

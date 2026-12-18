@@ -1,139 +1,185 @@
 
 # Network Tech Blog
 
-Proyecto desarrollado por Braian Reyes durante el curso de Python de Coderhouse.
+Proyecto desarrollado durante el curso de Python de Coderhouse.
 
-## Descripción
+Network Tech Blog es un proyecto de blog orientado a redes,
+telecomunicaciones, infraestructura tecnologica y operaciones NOC.
 
-Sistema de blog interactivo por consola orientado a redes, tecnología y telecomunicaciones.
+En esta etapa se realiza la transicion de una aplicacion por consola
+desarrollada en Python a un proyecto web utilizando Django.
 
-En esta entrega se incorporó Programación Orientada a Objetos (POO) y persistencia de datos mediante archivos JSON, continuando con el proyecto desarrollado en los módulos anteriores.
+## Preentrega 7 - Inicializacion de Django
 
-## Tecnologías utilizadas
+El objetivo de esta entrega es crear y configurar la estructura
+base del proyecto Django, dejando preparado el entorno para
+incorporar nuevas funcionalidades en las proximas entregas.
 
-- Python 3
-- Programación Orientada a Objetos
-- JSON
-- Visual Studio Code
+## Tecnologias utilizadas
+
+- Python 3.14.8
+- Django 6.0.11
+- SQLite
 - Git y GitHub
-
-## Funcionalidades
-
-- Listar publicaciones.
-- Buscar publicaciones por título.
-- Filtrar publicaciones por etiquetas.
-- Crear nuevas publicaciones.
-- Validar los datos de los posts.
-- Guardar y recuperar publicaciones desde un archivo JSON.
-- Manejar errores de entrada y de archivos.
-
-Las búsquedas y los filtros no distinguen entre mayúsculas y minúsculas.
+- Visual Studio Code
 
 ## Estructura del proyecto
 
 ```text
 network-tech-blog/
-├── blog/
+├── blog_project/
 │   ├── __init__.py
-│   ├── datos.py
-│   ├── menu.py
-│   ├── modelos.py
-│   ├── operaciones.py
-│   └── validaciones.py
-├── tests/
+│   ├── asgi.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+├── posts/
+│   ├── migrations/
+│   │   └── __init__.py
 │   ├── __init__.py
-│   └── test_blog.py
-├── main.py
-├── posts.json
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── tests.py
+│   └── views.py
+├── .gitignore
+├── manage.py
 ├── README.md
-└── .gitignore
+└── requirements.txt
 ```
 
-## Clases principales
+## Instalacion y ejecucion
 
-### Autor
-
-Representa al autor de una publicación. Contiene su nombre, biografía, especialidad y redes sociales.
-
-### Post
-
-Representa una publicación del blog. Contiene un ID, título, contenido, autor, etiquetas, estado y categoría.
-
-Cada Post tiene asociado un objeto de la clase Autor.
-
-### Blog
-
-Administra una lista de objetos Post y contiene los métodos para listar, buscar, filtrar, agregar y validar publicaciones.
-
-## Organización de los módulos
-
-- modelos.py: contiene las clases Autor, Post y Blog.
-- datos.py: se encarga de cargar y guardar los posts en JSON.
-- menu.py: muestra el menú y solicita datos al usuario.
-- operaciones.py: muestra las publicaciones por consola.
-- validaciones.py: verifica los datos y acumula los errores encontrados.
-- main.py: conecta los módulos y ejecuta el programa.
-
-## Persistencia de datos
-
-Las publicaciones se almacenan en el archivo posts.json.
-
-Al iniciar el programa, los diccionarios del archivo JSON se convierten en objetos Autor y Post.
-
-Para guardar las publicaciones, los objetos se convierten nuevamente en diccionarios mediante el método a_diccionario().
-
-El guardado se realiza manualmente desde la opción 6 del menú.
-
-Si el archivo no existe, el programa inicia con un blog vacío. También se realizan controles para evitar sobrescribir archivos con errores de formato o reconstrucción.
-
-## Cómo ejecutar el programa
-
-Desde la raíz del proyecto, ejecutar:
+### 1. Clonar el repositorio
 
 ```bash
-python main.py
+git clone https://github.com/reyesbraianw/network-tech-blog.git
+cd network-tech-blog
 ```
 
-No es necesario instalar librerías externas.
-
-## Menú principal
-
-1. Ver todos los posts.
-2. Buscar por título.
-3. Filtrar por tag.
-4. Crear nuevo post.
-5. Validar posts.
-6. Guardar posts en JSON.
-7. Salir.
-
-## Pruebas automáticas
-
-Se incorporaron pruebas utilizando assert para comprobar el funcionamiento de las clases, las búsquedas, los filtros, las validaciones, el menú y la persistencia JSON.
-
-Para ejecutar las pruebas:
+### 2. Crear un entorno virtual
 
 ```bash
-python -m tests.test_blog
+python -m venv .venv
 ```
 
-Las pruebas de archivos utilizan carpetas temporales para no modificar las publicaciones originales.
+### 3. Activar el entorno virtual
 
-Se mantiene una publicación con contenido vacío para demostrar el funcionamiento de las validaciones.
+Windows (PowerShell):
 
-## Evolución del proyecto
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-- Clase 2: estructuras de datos.
-- Clase 3: sistema interactivo por consola.
-- Clase 4: funciones, validaciones y manejo de errores.
-- Clase 5: organización modular, paquetes e imports.
-- Clase 6: programación orientada a objetos, persistencia JSON y pruebas automáticas.
+Linux o macOS:
 
-En esta última entrega también se reorganizó el proyecto en la raíz del repositorio y se mejoraron las validaciones para informar varios errores simultáneamente.
+```bash
+source .venv/bin/activate
+```
 
-Las entregas anteriores se conservan en el historial de Git y mediante las etiquetas preentrega-4 y preentrega-5.
+### 4. Instalar las dependencias
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 5. Aplicar las migraciones iniciales
+
+```bash
+python manage.py migrate
+```
+
+### 6. Ejecutar el servidor de desarrollo
+
+```bash
+python manage.py runserver
+```
+
+Abrir el navegador e ingresar a:
+
+http://127.0.0.1:8000/
+
+Para detener el servidor, presionar Ctrl + C.
+
+## Aplicacion posts
+
+La aplicacion `posts` fue creada mediante el comando:
+
+```bash
+python manage.py startapp posts
+```
+
+Se encuentra registrada en `INSTALLED_APPS` mediante:
+
+```python
+'posts.apps.PostsConfig',
+```
+
+Su objetivo sera centralizar las funcionalidades relacionadas
+con las publicaciones del blog en futuras entregas.
+
+## Configuracion regional
+
+El proyecto se encuentra configurado con:
+
+```python
+LANGUAGE_CODE = 'es-ar'
+TIME_ZONE = 'America/Argentina/Buenos_Aires'
+USE_I18N = True
+USE_TZ = True
+```
+
+## Base de datos
+
+Se utiliza SQLite como base de datos local de desarrollo.
+
+El archivo `db.sqlite3` no se incluye en el repositorio,
+ya que se genera localmente al ejecutar las migraciones.
+
+## Verificaciones realizadas
+
+- Instalacion y comprobacion de Django.
+- Creacion del proyecto y la aplicacion posts.
+- Registro de la aplicacion en INSTALLED_APPS.
+- Validacion del idioma y la zona horaria.
+- Aplicacion de las migraciones iniciales.
+- Comprobacion del servidor mediante una solicitud HTTP exitosa.
+- Verificacion de los archivos excluidos por .gitignore.
+
+Para comprobar la configuracion general:
+
+```bash
+python manage.py check
+```
+
+## Evolucion del proyecto
+
+| Entrega | Contenido |
+| --- | --- |
+| Preentrega 4 | Funciones y validaciones |
+| Preentrega 5 | Modularizacion y organizacion del codigo |
+| Preentrega 6 | Programacion orientada a objetos y persistencia JSON |
+| Preentrega 7 | Inicializacion y configuracion de Django |
+
+Las versiones anteriores se encuentran disponibles mediante
+las etiquetas de Git del repositorio:
+
+- preentrega-4
+- preentrega-5
+- preentrega-6
+
+## Alcance actual
+
+Esta entrega incluye exclusivamente la estructura inicial
+del proyecto Django y su configuracion.
+
+Los modelos propios, vistas, plantillas, formularios y
+funcionalidades del blog se desarrollaran en futuras etapas.
 
 ## Autor
 
-Braian Reyes
+Braian Walter Reyes
 
-Analista NOC y estudiante de Python.
+Estudiante de Python - Coderhouse
+
+GitHub: https://github.com/reyesbraianw
