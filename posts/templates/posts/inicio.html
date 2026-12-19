@@ -1,0 +1,71 @@
+
+{% extends 'posts/base.html' %}
+
+{% block title %}Inicio | Network Tech Blog{% endblock %}
+
+{% block content %}
+
+<section class="presentacion">
+    <div class="contenedor">
+
+        <p class="subtitulo">
+            Redes | Infraestructura | Tecnología
+        </p>
+
+        <h1>Bienvenido a Network Tech Blog</h1>
+
+        <p class="descripcion">
+            Conectando conocimiento con tecnología.
+            Un espacio dedicado a las redes, las telecomunicaciones
+            y la infraestructura tecnológica.
+        </p>
+
+        <a class="boton" href="{% url 'posts:acerca' %}">
+            Conocé el proyecto
+        </a>
+
+    </div>
+</section>
+
+<section class="contenedor seccion">
+
+    <h2>Áreas de interés</h2>
+
+    <p class="introduccion">
+        Explorá los principales temas que formarán parte del blog.
+    </p>
+
+    <div class="tarjetas">
+
+        <article class="tarjeta">
+            <span class="categoria">CONECTIVIDAD</span>
+            <h3>Redes IP</h3>
+            <p>
+                Routing, switching, protocolos de comunicación
+                y tecnologías de redes.
+            </p>
+        </article>
+
+        <article class="tarjeta">
+            <span class="categoria">INFRAESTRUCTURA</span>
+            <h3>Fibra óptica</h3>
+            <p>
+                Redes FTTH, GPON, XGS-PON y tecnologías
+                de acceso de alta velocidad.
+            </p>
+        </article>
+
+        <article class="tarjeta">
+            <span class="categoria">OPERACIONES</span>
+            <h3>Operaciones NOC</h3>
+            <p>
+                Monitoreo de redes, diagnóstico de fallas
+                y resolución de incidentes.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+{% endblock %}

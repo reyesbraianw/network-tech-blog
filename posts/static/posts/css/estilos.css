@@ -1,0 +1,294 @@
+
+/* =========================================
+   1. ESTILOS GENERALES
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, h3 {
+    line-height: 1.3;
+}
+
+a {
+    text-decoration: none;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   2. ENCABEZADO Y NAVEGACION
+   ========================================= */
+
+.encabezado {
+    background-color: #0f172a;
+    border-bottom: 1px solid #334155;
+    padding: 20px 0;
+}
+
+.barra-navegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.marca {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.marca span {
+    color: #38bdf8;
+}
+
+.menu {
+    display: flex;
+    gap: 25px;
+}
+
+.menu a {
+    color: #e2e8f0;
+    font-size: 15px;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.menu a:hover {
+    color: #38bdf8;
+}
+
+
+/* =========================================
+   3. SECCION DE PRESENTACION
+   ========================================= */
+
+.presentacion {
+    background: linear-gradient(
+        135deg, #0f172a, #1e3a5f
+    );
+    color: #ffffff;
+    padding: 65px 0;
+}
+
+.subtitulo {
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 0;
+}
+
+.presentacion h1 {
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.descripcion {
+    color: #cbd5e1;
+    font-size: 18px;
+    max-width: 750px;
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   4. BOTONES
+   ========================================= */
+
+.boton {
+    display: inline-block;
+    background-color: #0369a1;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.boton:hover {
+    background-color: #075985;
+}
+
+
+/* =========================================
+   5. SECCIONES DE CONTENIDO
+   ========================================= */
+
+.seccion {
+    padding-top: 40px;
+    padding-bottom: 50px;
+}
+
+.seccion h2 {
+    color: #0f172a;
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.introduccion {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   6. TARJETAS DE AREAS DE INTERES
+   ========================================= */
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.tarjeta {
+    background-color: #ffffff;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #0284c7;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+}
+
+.categoria {
+    color: #0369a1;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.tarjeta h3 {
+    color: #0f172a;
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.tarjeta p {
+    color: #475569;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   7. PAGINA ACERCA DE
+   ========================================= */
+
+.panel {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.panel h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.panel p {
+    color: #475569;
+}
+
+.tecnologias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin-bottom: 0;
+}
+
+.tecnologias li {
+    background-color: #e0f2fe;
+    color: #075985;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   8. PIE DE PAGINA
+   ========================================= */
+
+.pie-pagina {
+    background-color: #0f172a;
+    color: #94a3b8;
+    text-align: center;
+    padding: 25px 0;
+    font-size: 14px;
+}
+
+.pie-pagina p {
+    margin: 5px 0;
+}
+
+
+/* =========================================
+   9. ADAPTACION A DISPOSITIVOS MOVILES
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .barra-navegacion {
+        flex-direction: column;
+    }
+
+    .marca {
+        font-size: 22px;
+    }
+
+    .presentacion {
+        padding: 40px 0;
+    }
+
+    .presentacion h1 {
+        font-size: 30px;
+    }
+
+    .descripcion {
+        font-size: 16px;
+    }
+
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+}
